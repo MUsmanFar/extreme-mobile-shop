@@ -30,12 +30,31 @@ export default function RootLayout({
   return (
     <html lang="en-PK" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("extreme:intro")){sessionStorage.setItem("extreme:intro","1");document.documentElement.classList.add("show-brand-intro");setTimeout(()=>document.documentElement.classList.remove("show-brand-intro"),1500)}}catch{}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            const root = document.documentElement;
+            if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches
+                && !sessionStorage.getItem("extreme:intro")) {
+              sessionStorage.setItem("extreme:intro", "1");
+              root.classList.add("show-brand-intro");
+              const finish = () => {
+                root.classList.remove("show-brand-intro");
+                document.removeEventListener("animationend", onEnd);
+              };
+              const onEnd = event => { if (event.animationName === "intro-complete") finish(); };
+              document.addEventListener("animationend", onEnd);
+              window.addEventListener("load", () => setTimeout(finish, 6000), { once: true });
+            }
+          } catch {}
+        ` }} />
       </head>
       <body>
         <div className="showroom-loader" aria-hidden="true">
-          <Image src="/images/logo-384.webp" alt="" width={384} height={130} unoptimized loading="eager" />
-          <span />
+          <div className="intro-door intro-left"><i className="intro-phone" /></div>
+          <div className="intro-door intro-right"><i className="intro-phone" /></div>
+          <div className="intro-badge">
+            <Image src="/images/logo-384.webp" alt="" width={384} height={130} unoptimized loading="eager" />
+          </div>
         </div>
         <div id="top" />
         <a className="skip-link" href="#main-content">
