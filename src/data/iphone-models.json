@@ -1,0 +1,741 @@
+[
+  {
+    "slug": "iphone-duo",
+    "name": "iPhone Duo",
+    "family": 18,
+    "storage": [
+      "256 GB",
+      "512 GB",
+      "1 TB",
+      "2 TB"
+    ],
+    "finishes": [
+      "Night Sky",
+      "Star White"
+    ],
+    "specs": {
+      "display": "7.6-inch folding OLED · 5.4-inch outer OLED with ProMotion",
+      "chip": "A20 Pro",
+      "camera": "48 MP main and ultra wide",
+      "battery": "Up to 31 hours of video playback on the inner display · 44 hours on the outer display"
+    },
+    "story": "Folded, the outer display works like a compact phone. Open the hinge to reveal a 7.6-inch screen for reading, framing a shot or using two apps.",
+    "source": "https://support.apple.com/148588"
+  },
+  {
+    "slug": "iphone-18-pro-max",
+    "name": "iPhone 18 Pro Max",
+    "family": 18,
+    "storage": [
+      "256 GB",
+      "512 GB",
+      "1 TB",
+      "2 TB"
+    ],
+    "finishes": [
+      "Black",
+      "Silver",
+      "Glacier",
+      "Burgundy"
+    ],
+    "specs": {
+      "display": "6.9-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A20 Pro",
+      "camera": "48 MP main with variable aperture · ultra wide and telephoto",
+      "battery": "Up to 45 hours of video playback (US eSIM model)"
+    },
+    "story": "The larger Pro combines a variable-aperture main camera with a 6.9-inch display for composing, reviewing and editing footage.",
+    "source": "https://support.apple.com/en-us/148591"
+  },
+  {
+    "slug": "iphone-18-pro",
+    "name": "iPhone 18 Pro",
+    "family": 18,
+    "storage": [
+      "256 GB",
+      "512 GB",
+      "1 TB",
+      "2 TB"
+    ],
+    "finishes": [
+      "Black",
+      "Silver",
+      "Glacier",
+      "Burgundy"
+    ],
+    "specs": {
+      "display": "6.3-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A20 Pro",
+      "camera": "48 MP main with variable aperture · ultra wide and telephoto",
+      "battery": "Up to 36 hours of video playback (US eSIM model)"
+    },
+    "story": "The variable-aperture main lens adjusts how light reaches the sensor. The 6.3-inch ProMotion display keeps the Pro camera system compact.",
+    "source": "https://support.apple.com/en-us/148590"
+  },
+  {
+    "slug": "iphone-17e",
+    "name": "iPhone 17e",
+    "family": 17,
+    "storage": [
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Black",
+      "White",
+      "Soft Pink"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED",
+      "chip": "A19",
+      "camera": "48 MP Fusion · integrated 2× view",
+      "battery": "Up to 26 hours of video playback"
+    },
+    "story": "A 48 MP Fusion camera and 6.1-inch screen meet A19 in the e model. Storage starts at 256 GB.",
+    "source": "https://support.apple.com/126470"
+  },
+  {
+    "slug": "iphone-17-pro-max",
+    "name": "iPhone 17 Pro Max",
+    "family": 17,
+    "storage": [
+      "256 GB",
+      "512 GB",
+      "1 TB",
+      "2 TB"
+    ],
+    "finishes": [
+      "Silver",
+      "Cosmic Orange",
+      "Deep Blue"
+    ],
+    "specs": {
+      "display": "6.9-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A19 Pro",
+      "camera": "48 MP triple Fusion camera system",
+      "battery": "Up to 39 hours of video playback (US eSIM model)"
+    },
+    "story": "A 6.9-inch screen pairs with a vapour-cooled A19 Pro chip. The camera plateau holds three 48 MP cameras for a range of focal lengths.",
+    "source": "https://support.apple.com/125091"
+  },
+  {
+    "slug": "iphone-17-pro",
+    "name": "iPhone 17 Pro",
+    "family": 17,
+    "storage": [
+      "256 GB",
+      "512 GB",
+      "1 TB"
+    ],
+    "finishes": [
+      "Silver",
+      "Cosmic Orange",
+      "Deep Blue"
+    ],
+    "specs": {
+      "display": "6.3-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A19 Pro",
+      "camera": "48 MP triple Fusion camera system",
+      "battery": "Up to 33 hours of video playback (US eSIM model)"
+    },
+    "story": "The aluminium unibody houses a vapour chamber around A19 Pro. Three 48 MP Fusion cameras cover wide scenes through telephoto shots.",
+    "source": "https://support.apple.com/125090"
+  },
+  {
+    "slug": "iphone-17",
+    "name": "iPhone 17",
+    "family": 17,
+    "storage": [
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Black",
+      "White",
+      "Mist Blue",
+      "Sage",
+      "Lavender"
+    ],
+    "specs": {
+      "display": "6.3-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A19",
+      "camera": "48 MP Dual Fusion camera system",
+      "battery": "Up to 30 hours of video playback"
+    },
+    "story": "A 6.3-inch ProMotion display brings smoother scrolling to the standard model. Both rear views use 48 MP Fusion cameras.",
+    "source": "https://support.apple.com/125089"
+  },
+  {
+    "slug": "iphone-air",
+    "name": "iPhone Air",
+    "family": 17,
+    "storage": [
+      "256 GB",
+      "512 GB",
+      "1 TB"
+    ],
+    "finishes": [
+      "Space Black",
+      "Cloud White",
+      "Light Gold",
+      "Sky Blue"
+    ],
+    "specs": {
+      "display": "6.5-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A19 Pro",
+      "camera": "48 MP Fusion Main · integrated 2× view",
+      "battery": "Up to 27 hours of video playback"
+    },
+    "story": "A slim titanium frame surrounds the 6.5-inch screen. The single rear Fusion camera keeps the camera plateau compact.",
+    "source": "https://support.apple.com/125092"
+  },
+  {
+    "slug": "iphone-16e",
+    "name": "iPhone 16e",
+    "family": 16,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Black",
+      "White"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED",
+      "chip": "A18",
+      "camera": "48 MP Fusion · integrated 2× view",
+      "battery": "Up to 26 hours of video playback"
+    },
+    "story": "A single rear camera handles two framing options. The A18 chip, Action button and 6.1-inch OLED display complete the compact design.",
+    "source": "https://support.apple.com/122208"
+  },
+  {
+    "slug": "iphone-16-pro-max",
+    "name": "iPhone 16 Pro Max",
+    "family": 16,
+    "storage": [
+      "256 GB",
+      "512 GB",
+      "1 TB"
+    ],
+    "finishes": [
+      "Black Titanium",
+      "White Titanium",
+      "Natural Titanium",
+      "Desert Titanium"
+    ],
+    "specs": {
+      "display": "6.9-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A18 Pro",
+      "camera": "48 MP Fusion · 48 MP ultra wide and 5× telephoto",
+      "battery": "Up to 33 hours of video playback"
+    },
+    "story": "The 6.9-inch display is the largest in the 16 series. A 5× telephoto and 4K Dolby Vision recording up to 120 fps expand its camera options.",
+    "source": "https://support.apple.com/121032"
+  },
+  {
+    "slug": "iphone-16-pro",
+    "name": "iPhone 16 Pro",
+    "family": 16,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB",
+      "1 TB"
+    ],
+    "finishes": [
+      "Black Titanium",
+      "White Titanium",
+      "Natural Titanium",
+      "Desert Titanium"
+    ],
+    "specs": {
+      "display": "6.3-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A18 Pro",
+      "camera": "48 MP Fusion · 48 MP ultra wide and 5× telephoto",
+      "battery": "Up to 27 hours of video playback"
+    },
+    "story": "A 5× telephoto joins the 48 MP ultra wide camera in the smaller titanium Pro. Camera Control makes adjustments accessible from the edge.",
+    "source": "https://support.apple.com/121031"
+  },
+  {
+    "slug": "iphone-16-plus",
+    "name": "iPhone 16 Plus",
+    "family": 16,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Black",
+      "White",
+      "Pink",
+      "Teal",
+      "Ultramarine"
+    ],
+    "specs": {
+      "display": "6.7-inch Super Retina XDR OLED",
+      "chip": "A18",
+      "camera": "48 MP Fusion · ultra wide and macro",
+      "battery": "Up to 27 hours of video playback"
+    },
+    "story": "The Plus combines Camera Control and the A18 chip with a larger screen. Its ultra wide camera also captures small subjects up close.",
+    "source": "https://support.apple.com/121030"
+  },
+  {
+    "slug": "iphone-16",
+    "name": "iPhone 16",
+    "family": 16,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Black",
+      "White",
+      "Pink",
+      "Teal",
+      "Ultramarine"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED",
+      "chip": "A18",
+      "camera": "48 MP Fusion · ultra wide and macro",
+      "battery": "Up to 22 hours of video playback"
+    },
+    "story": "Vertical rear cameras capture spatial photos and video. Camera Control gives you a physical way to open the camera and frame a shot.",
+    "source": "https://support.apple.com/121029"
+  },
+  {
+    "slug": "iphone-15-pro-max",
+    "name": "iPhone 15 Pro Max",
+    "family": 15,
+    "storage": [
+      "256 GB",
+      "512 GB",
+      "1 TB"
+    ],
+    "finishes": [
+      "Black Titanium",
+      "White Titanium",
+      "Blue Titanium",
+      "Natural Titanium"
+    ],
+    "specs": {
+      "display": "6.7-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A17 Pro",
+      "camera": "48 MP main · ultra wide and 5× telephoto",
+      "battery": "Up to 29 hours of video playback"
+    },
+    "story": "A folded optical path makes room for a 5× telephoto in the titanium body. The larger display helps with composing and reviewing shots.",
+    "source": "https://support.apple.com/kb/SP904"
+  },
+  {
+    "slug": "iphone-15-pro",
+    "name": "iPhone 15 Pro",
+    "family": 15,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB",
+      "1 TB"
+    ],
+    "finishes": [
+      "Black Titanium",
+      "White Titanium",
+      "Blue Titanium",
+      "Natural Titanium"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A17 Pro",
+      "camera": "48 MP main · ultra wide and 3× telephoto",
+      "battery": "Up to 23 hours of video playback"
+    },
+    "story": "A titanium enclosure and Action button frame a compact Pro. The 3× telephoto suits portraits, while USB-C supports fast file transfers.",
+    "source": "https://support.apple.com/kb/SP903"
+  },
+  {
+    "slug": "iphone-15-plus",
+    "name": "iPhone 15 Plus",
+    "family": 15,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Black",
+      "Blue",
+      "Green",
+      "Yellow",
+      "Pink"
+    ],
+    "specs": {
+      "display": "6.7-inch Super Retina XDR OLED",
+      "chip": "A16 Bionic",
+      "camera": "48 MP main · 12 MP ultra wide",
+      "battery": "Up to 26 hours of video playback"
+    },
+    "story": "The 6.7-inch Plus gives movies and maps a larger canvas, with USB-C and a 48 MP main camera for everyday shooting.",
+    "source": "https://support.apple.com/kb/SP902"
+  },
+  {
+    "slug": "iphone-15",
+    "name": "iPhone 15",
+    "family": 15,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Black",
+      "Blue",
+      "Green",
+      "Yellow",
+      "Pink"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED",
+      "chip": "A16 Bionic",
+      "camera": "48 MP main · 12 MP ultra wide",
+      "battery": "Up to 20 hours of video playback"
+    },
+    "story": "Colour-infused back glass, USB-C and Dynamic Island meet in a 6.1-inch body. The main camera offers a 2× framing option.",
+    "source": "https://support.apple.com/kb/SP901"
+  },
+  {
+    "slug": "iphone-14-pro-max",
+    "name": "iPhone 14 Pro Max",
+    "family": 14,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB",
+      "1 TB"
+    ],
+    "finishes": [
+      "Silver",
+      "Gold",
+      "Space Black",
+      "Deep Purple"
+    ],
+    "specs": {
+      "display": "6.7-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A16 Bionic",
+      "camera": "48 MP main · ultra wide and 3× telephoto",
+      "battery": "Up to 29 hours of video playback"
+    },
+    "story": "A 6.7-inch always-on display joins the 48 MP main camera. Dynamic Island keeps ongoing activities within reach.",
+    "source": "https://support.apple.com/kb/SP876"
+  },
+  {
+    "slug": "iphone-14-pro",
+    "name": "iPhone 14 Pro",
+    "family": 14,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB",
+      "1 TB"
+    ],
+    "finishes": [
+      "Silver",
+      "Gold",
+      "Space Black",
+      "Deep Purple"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A16 Bionic",
+      "camera": "48 MP main · ultra wide and 3× telephoto",
+      "battery": "Up to 23 hours of video playback"
+    },
+    "story": "Dynamic Island sits within an always-on ProMotion display. The 48 MP main camera can capture extra detail for cropping.",
+    "source": "https://support.apple.com/kb/SP875"
+  },
+  {
+    "slug": "iphone-14-plus",
+    "name": "iPhone 14 Plus",
+    "family": 14,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Midnight",
+      "Starlight",
+      "(PRODUCT)RED",
+      "Blue",
+      "Purple",
+      "Yellow"
+    ],
+    "specs": {
+      "display": "6.7-inch Super Retina XDR OLED",
+      "chip": "A15 Bionic",
+      "camera": "12 MP main and ultra wide · Action mode",
+      "battery": "Up to 26 hours of video playback"
+    },
+    "story": "The Plus takes the dual cameras of iPhone 14 into a larger format. A 6.7-inch display makes maps, captions and video easier to read.",
+    "source": "https://support.apple.com/kb/SP874"
+  },
+  {
+    "slug": "iphone-14",
+    "name": "iPhone 14",
+    "family": 14,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Midnight",
+      "Starlight",
+      "(PRODUCT)RED",
+      "Blue",
+      "Purple",
+      "Yellow"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED",
+      "chip": "A15 Bionic",
+      "camera": "12 MP main and ultra wide · Action mode",
+      "battery": "Up to 20 hours of video playback"
+    },
+    "story": "Action mode steadies handheld footage, while the front camera adds autofocus for video calls and self-portraits.",
+    "source": "https://support.apple.com/kb/SP873"
+  },
+  {
+    "slug": "iphone-se-3rd-generation",
+    "name": "iPhone SE (3rd generation)",
+    "family": 13,
+    "storage": [
+      "64 GB",
+      "128 GB",
+      "256 GB"
+    ],
+    "finishes": [
+      "(PRODUCT)RED",
+      "Starlight",
+      "Midnight"
+    ],
+    "specs": {
+      "display": "4.7-inch Retina HD LCD",
+      "chip": "A15 Bionic",
+      "camera": "12 MP wide · Portrait mode",
+      "battery": "Up to 15 hours of video playback"
+    },
+    "story": "A Home button with Touch ID sits below the compact Retina screen. Inside, A15 Bionic powers the familiar single-camera design.",
+    "source": "https://support.apple.com/kb/SP867"
+  },
+  {
+    "slug": "iphone-13-pro-max",
+    "name": "iPhone 13 Pro Max",
+    "family": 13,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB",
+      "1 TB"
+    ],
+    "finishes": [
+      "Graphite",
+      "Gold",
+      "Silver",
+      "Sierra Blue",
+      "Alpine Green"
+    ],
+    "specs": {
+      "display": "6.7-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A15 Bionic",
+      "camera": "12 MP triple camera · 3× telephoto and macro",
+      "battery": "Up to 28 hours of video playback"
+    },
+    "story": "The expansive ProMotion display gives recorded clips room to breathe. The Pro camera system can move from macro detail to a 3× portrait.",
+    "source": "https://support.apple.com/kb/SP848"
+  },
+  {
+    "slug": "iphone-13-pro",
+    "name": "iPhone 13 Pro",
+    "family": 13,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB",
+      "1 TB"
+    ],
+    "finishes": [
+      "Graphite",
+      "Gold",
+      "Silver",
+      "Sierra Blue",
+      "Alpine Green"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED with ProMotion",
+      "chip": "A15 Bionic",
+      "camera": "12 MP triple camera · 3× telephoto and macro",
+      "battery": "Up to 22 hours of video playback"
+    },
+    "story": "A variable-refresh ProMotion screen and a close-focusing ultra wide lens make this a compact choice for motion and macro photography.",
+    "source": "https://support.apple.com/kb/SP852"
+  },
+  {
+    "slug": "iphone-13",
+    "name": "iPhone 13",
+    "family": 13,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "(PRODUCT)RED",
+      "Starlight",
+      "Midnight",
+      "Blue",
+      "Pink",
+      "Green"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED",
+      "chip": "A15 Bionic",
+      "camera": "12 MP wide and ultra wide · sensor-shift stabilisation",
+      "battery": "Up to 19 hours of video playback"
+    },
+    "story": "Two diagonally arranged cameras bring sensor-shift stabilisation to the everyday iPhone. Cinematic mode lets you shift focus between subjects.",
+    "source": "https://support.apple.com/kb/SP851"
+  },
+  {
+    "slug": "iphone-13-mini",
+    "name": "iPhone 13 mini",
+    "family": 13,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "(PRODUCT)RED",
+      "Starlight",
+      "Midnight",
+      "Blue",
+      "Pink",
+      "Green"
+    ],
+    "specs": {
+      "display": "5.4-inch Super Retina XDR OLED",
+      "chip": "A15 Bionic",
+      "camera": "12 MP wide and ultra wide · sensor-shift stabilisation",
+      "battery": "Up to 17 hours of video playback"
+    },
+    "story": "A 5.4-inch screen keeps the phone easy to pocket, with Cinematic mode and sensor-shift camera stabilisation in the smaller body.",
+    "source": "https://support.apple.com/kb/SP847"
+  },
+  {
+    "slug": "iphone-12-pro-max",
+    "name": "iPhone 12 Pro Max",
+    "family": 12,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Silver",
+      "Graphite",
+      "Gold",
+      "Pacific Blue"
+    ],
+    "specs": {
+      "display": "6.7-inch Super Retina XDR OLED",
+      "chip": "A14 Bionic",
+      "camera": "12 MP triple camera · 2.5× telephoto",
+      "battery": "Up to 20 hours of video playback"
+    },
+    "story": "The largest of the 12 series pairs a 6.7-inch screen with sensor-shift stabilisation and a longer 2.5× telephoto.",
+    "source": "https://support.apple.com/kb/SP832"
+  },
+  {
+    "slug": "iphone-12-pro",
+    "name": "iPhone 12 Pro",
+    "family": 12,
+    "storage": [
+      "128 GB",
+      "256 GB",
+      "512 GB"
+    ],
+    "finishes": [
+      "Silver",
+      "Graphite",
+      "Gold",
+      "Pacific Blue"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED",
+      "chip": "A14 Bionic",
+      "camera": "12 MP triple camera · 2× telephoto",
+      "battery": "Up to 17 hours of video playback"
+    },
+    "story": "Polished steel edges surround a 6.1-inch display. A dedicated telephoto camera gives portraits a tighter frame.",
+    "source": "https://support.apple.com/kb/SP831"
+  },
+  {
+    "slug": "iphone-12",
+    "name": "iPhone 12",
+    "family": 12,
+    "storage": [
+      "64 GB",
+      "128 GB",
+      "256 GB"
+    ],
+    "finishes": [
+      "Black",
+      "White",
+      "(PRODUCT)RED",
+      "Green",
+      "Blue",
+      "Purple"
+    ],
+    "specs": {
+      "display": "6.1-inch Super Retina XDR OLED",
+      "chip": "A14 Bionic",
+      "camera": "12 MP wide and ultra wide",
+      "battery": "Up to 17 hours of video playback"
+    },
+    "story": "Flat aluminium edges frame a 6.1-inch OLED screen. Switch between wide and ultra wide to frame a portrait or take in the room.",
+    "source": "https://support.apple.com/kb/SP830"
+  },
+  {
+    "slug": "iphone-12-mini",
+    "name": "iPhone 12 mini",
+    "family": 12,
+    "storage": [
+      "64 GB",
+      "128 GB",
+      "256 GB"
+    ],
+    "finishes": [
+      "Black",
+      "White",
+      "(PRODUCT)RED",
+      "Green",
+      "Blue",
+      "Purple"
+    ],
+    "specs": {
+      "display": "5.4-inch Super Retina XDR OLED",
+      "chip": "A14 Bionic",
+      "camera": "12 MP wide and ultra wide",
+      "battery": "Up to 15 hours of video playback"
+    },
+    "story": "The smallest iPhone 12 pairs a pocket-sized body with the same A14 Bionic chip and two-camera setup as its larger sibling.",
+    "source": "https://support.apple.com/kb/SP829"
+  }
+]

@@ -1,0 +1,302 @@
+/* The three camera studies share an optical axis, so their crossfades keep the
+   product on the same side of the text on desktop and in the upper mobile crop. */
+.owner-story { position:relative; }
+@media (max-width:360px) {
+  body:has(.flagship) .mast .brand > a { padding:4px; }
+  body:has(.flagship) .mast .brand-logo { width:73px; }
+  body:has(.flagship) .mast .visit-btn { padding-inline:8px; }
+  .flagship .inside-editorial { grid-template-columns:minmax(0,1fr); }
+  .flagship .inside-photo { min-height:0; width:100%; min-width:0; }
+}
+.flagship .campaign .hero-camera .campaign-frame {
+  inset: 0;
+  mask-image: none;
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.64s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.flagship .campaign .hero-camera .campaign-frame[data-visible="true"] {
+  opacity: 1;
+}
+.flagship .campaign .hero-camera .campaign-frame img {
+  object-fit: cover;
+  object-position: 70% 48%;
+  mix-blend-mode: normal;
+}
+.flagship .campaign .hero-camera .scene-0 img {
+  object-position: 65% 51%;
+}
+.flagship .campaign .scene-controls button {
+  min-height: 44px;
+  text-transform: none;
+  letter-spacing: 0.03em;
+}
+.flagship .campaign .scene-controls [aria-pressed="true"] i {
+  background: #cbfb52;
+}
+.flagship .campaign .hero-stage {
+  isolation: isolate;
+}
+.flagship .campaign .scene-dock {
+  border-color: #ffffff40;
+}
+.flagship .campaign .hero-copy h2 {
+  max-width: 33ch;
+}
+@media (scripting: enabled) and (min-height: 581px) and (prefers-reduced-motion: no-preference) {
+  .flagship .arrival.campaign {
+    height: 245svh;
+  }
+  .flagship .campaign .hero-stage {
+    position: sticky;
+    top: 0;
+  }
+}
+.flagship .scroll-chapter:has(.inside-editorial) {
+  --sheet: #f0f3f2;
+}
+.flagship .scroll-chapter:has(.counter) {
+  --sheet: #e4e9ed;
+}
+.flagship .scroll-chapter:has(.wholesale) {
+  --sheet: #f3efe8;
+}
+.flagship .scroll-chapter:has(.trust) {
+  --sheet: #e7efe4;
+}
+.flagship .scroll-chapter:has(.locations) {
+  --sheet: #e7edf0;
+}
+.flagship .scroll-chapter:has(.social) {
+  --sheet: #e9e5ef;
+}
+.flagship .scroll-chapter:has(.guides) {
+  --sheet: #f5f0e7;
+}
+.flagship .scroll-chapter:has(.faq) {
+  --sheet: #eaf1ef;
+}
+.flagship .community {
+  background:
+    radial-gradient(ellipse at 85% 6%, #243b36, transparent 70%), #0d1917;
+}
+.flagship .phone-library {
+  background: linear-gradient(#fafcfd, #e9edf5);
+}
+.flagship .collection-gallery {
+  background: linear-gradient(145deg, #fff 8%, #eeeee8);
+}
+.flagship .catalogue {
+  background: #f4f5f1;
+  position: relative;
+}
+.flagship .catalogue .product-grid {
+  gap: clamp(11px, 1.35vw, 23px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.flagship .catalogue .product-card {
+  overflow: hidden;
+  border-radius: 15px;
+  background: #fff;
+  border: 1px solid #dce1d9;
+}
+.flagship .catalogue .product-art {
+  background: linear-gradient(150deg, #f9faf9, #eaece7);
+  aspect-ratio: 1.6;
+}
+.flagship .catalogue .product-art img {
+  padding: 12% 8% 7%;
+  mix-blend-mode: multiply;
+}
+.flagship .catalogue .product-meta {
+  padding: 15px;
+}
+.flagship .catalogue .product-meta h3 {
+  font: 550 clamp(1.05rem, 1.55vw, 1.65rem)/1.08 var(--sans);
+  letter-spacing: -0.045em;
+}
+.flagship .catalogue .product-bottom {
+  margin-top: 12px;
+  padding-top: 7px;
+}
+.owner-story.story,
+.flagship .owner-story.story {
+  background:
+    radial-gradient(ellipse at 95% 10%, #2b3c4b, transparent 61%), #111e28;
+  color: #f0f1eb;
+}
+.owner-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(32px, 7vw, 122px);
+}
+.owner-text {
+  max-width: 630px;
+}
+.owner-story .owner-text .kicker {
+  color: #b8d2cb;
+}
+.owner-story .owner-text h2 {
+  font-family: var(--sans);
+  font-size: clamp(3.4rem, 7.6vw, 8rem);
+  font-weight: 520;
+  line-height: 0.91;
+  letter-spacing: -0.088em;
+  text-transform: none;
+  margin: 24px 0;
+}
+.owner-story .owner-text em {
+  color: #c7e7c6;
+  font-style: normal;
+}
+.owner-text > p:not(.kicker) {
+  color: #d4dfdf;
+  font-size: clamp(1.01rem, 1.3vw, 1.26rem);
+  line-height: 1.53;
+  max-width: 46ch;
+  margin: 13px 0;
+}
+.owner-text .text-link {
+  margin-top: 19px;
+  color: #e4f7d9;
+}
+.owner-plate {
+  margin: 0 auto;
+  width: min(100%, 430px);
+  padding: clamp(14px, 2.1vw, 36px);
+  border: 1px solid #78898d64;
+  background: #26353f;
+  border-radius: 4px;
+}
+.owner-mat {
+  background: linear-gradient(120deg, #536670, #283842);
+  display: grid;
+  place-items: center;
+  padding: clamp(15px, 2.7vw, 44px) 10px;
+}
+.owner-mat img {
+  width: min(100%, 255px);
+  height: auto;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: 50% 8%;
+  box-shadow: 0 12px 26px #101a2480;
+}
+.owner-plate figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 16px;
+}
+.owner-plate figcaption strong {
+  font-weight: 550;
+  font-size: 0.98rem;
+}
+.owner-plate figcaption span {
+  color: #c8d5d6;
+  font-size: 0.78rem;
+}
+.flagship .studio-pin {
+  transition: background-color 0.68s ease;
+}
+.flagship .studio-hardware {
+  animation-duration: 0.64s;
+  transition: scale 0.62s ease;
+}
+@media (max-width: 1000px) {
+  .flagship .catalogue .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .flagship .campaign .hero-camera .campaign-frame {
+    inset: 0 0 22%;
+  }
+  .flagship .campaign .hero-camera .campaign-frame img {
+    object-position: 75% 45%;
+  }
+  .flagship .campaign .hero-camera .scene-0 img {
+    object-position: 73% center;
+  }
+  .flagship .catalogue .product-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .flagship .catalogue .product-card {
+    display: grid;
+    grid-template-columns: minmax(86px, 30%) minmax(0, 1fr);
+    align-items: stretch;
+    border-radius: 12px;
+  }
+  .flagship .catalogue .product-art {
+    aspect-ratio: auto;
+    min-height: 112px;
+    height: auto;
+  }
+  .flagship .catalogue .product-art img {
+    padding: 22px 7px 12px;
+  }
+  .flagship .catalogue .product-art > span {
+    font-size: 0.67rem;
+    top: 5px;
+    left: 5px;
+    padding: 0 4px;
+  }
+  .flagship .catalogue .product-meta {
+    padding: 10px 12px;
+  }
+  .flagship .catalogue .product-meta h3 {
+    font-size: 1.14rem;
+    line-height: 1.14;
+    margin: 4px 0;
+  }
+  .flagship .catalogue .product-meta > p {
+    font-size: 0.76rem;
+  }
+  .flagship .catalogue .product-bottom {
+    gap: 7px;
+    margin-top: 7px;
+    padding-top: 3px;
+  }
+  .flagship .catalogue .product-bottom > a,
+  .flagship .catalogue .compare-btn {
+    font-size: 0.77rem;
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .owner-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .owner-plate {
+    width: min(100%, 345px);
+  }
+  .owner-mat img {
+    width: min(100%, 215px);
+  }
+}
+@media (max-height: 580px) {
+  .flagship .arrival.campaign {
+    height: auto;
+  }
+  .flagship .campaign .hero-stage {
+    position: relative;
+    min-height: 480px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flagship .campaign .hero-camera,
+  .flagship .campaign .campaign-frame,
+  .flagship .studio-hardware {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .flagship .arrival.campaign {
+    height: auto;
+  }
+}

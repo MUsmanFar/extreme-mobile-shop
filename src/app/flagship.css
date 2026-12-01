@@ -1,0 +1,834 @@
+/* The exhibition uses native sticky positioning; the page owns the scroll. */
+.flagship {
+  --paper: #f6f5ef;
+  --acid: #cefc33;
+  --char: #10120e;
+  --green: var(--acid);
+  background: var(--paper);
+  color: var(--char);
+}
+.flagship .display {
+  font-family: var(--sans);
+  font-size: clamp(3rem, 5.8vw, 6.1rem);
+  font-weight: 540;
+  letter-spacing: -0.08em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.flagship .display em {
+  font-weight: 480;
+}
+.flagship .kicker,
+.flagship .micro,
+.flagship .hero-locale,
+.flagship .scroll-cue,
+.flagship .scene-controls button,
+.flagship .studio-family {
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  font-weight: 550;
+}
+.flagship .kicker i {
+  width: 13px;
+  height: 5px;
+  background: currentColor;
+  transform: skewX(-35deg);
+}
+.flagship .btn {
+  border-radius: 30px;
+  padding-inline: 22px;
+}
+body:has(.flagship) .mast.on-film {
+  background: #070806c7;
+  border-bottom-color: #ffffff29;
+}
+body:has(.flagship) .mast .brand > a {
+  display: inline-flex;
+  padding: 5px 10px;
+  background: #f3f5e9;
+  border-radius: 3px;
+  align-items: center;
+}
+body:has(.flagship) .mast .brand-logo {
+  width: 100px;
+}
+body:has(.flagship) .visit-btn {
+  border-radius: 30px;
+  padding-inline: 15px;
+}
+body:has(.flagship) .read-progress {
+  background: #9cca18;
+}
+.flagship .arrival,
+.flagship .hero-stage {
+  background: #050604;
+}
+.flagship .hero-stage {
+  max-height: none;
+  min-height: 620px;
+}
+.flagship .hero-copy {
+  padding-top: 90px;
+  padding-bottom: 96px;
+}
+.flagship .hero-camera {
+  transform-origin: 70% 55%;
+}
+.flagship .hero-image {
+  inset: 7% -2% 3% 32%;
+}
+.flagship .hero-image img {
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: lighten;
+}
+.flagship .hero-image:not(.scene-0) {
+  inset: 0;
+}
+.flagship .hero-image:not(.scene-0) img {
+  object-fit: cover;
+  object-position: 55% 57%;
+  mix-blend-mode: normal;
+}
+.flagship .hero-shade {
+  background:
+    linear-gradient(
+      90deg,
+      #050604 2%,
+      #050604ef 20%,
+      #05060477 36%,
+      transparent 58%
+    ),
+    linear-gradient(0deg, #050604 0, transparent 22%);
+}
+.flagship .hero-locale {
+  color: #dcdfd4;
+  gap: 10px;
+  margin-bottom: clamp(24px, 5vh, 52px);
+}
+.flagship .hero-locale i {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: var(--acid);
+  transform: none;
+}
+.flagship .hero-locale span {
+  color: #868d7f;
+}
+.flagship .hero-welcome {
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  margin: 0;
+  color: #d9ddce;
+}
+.flagship .hero-copy h1 {
+  font: 540 clamp(6rem, min(9.7vw, 15.5vh), 11rem)/0.82 var(--sans);
+  letter-spacing: -0.1em;
+  text-transform: none;
+  margin: 16px 0 23px;
+  position: relative;
+  left: -0.06em;
+}
+.flagship .hero-copy h1 em {
+  font-style: normal;
+  color: inherit;
+  padding: 0;
+}
+.flagship .hero-copy h1 .hero-period {
+  display: inline;
+  color: var(--acid);
+}
+.flagship .hero-copy h2 {
+  font-weight: 430;
+  letter-spacing: -0.035em;
+  font-size: clamp(1rem, 1.4vw, 1.5rem);
+  color: #d8dacf;
+}
+.flagship .hero-copy .actions {
+  gap: 24px;
+  margin-top: 25px;
+}
+.flagship .hero-copy .lime {
+  color: #181d0d;
+  background: var(--acid);
+}
+.flagship .hero-link {
+  text-decoration-color: #9ea68d;
+}
+.flagship .scene-dock {
+  padding-top: 15px;
+  bottom: 24px;
+}
+.flagship .scene-controls {
+  gap: 14px;
+}
+.flagship .scene-controls button {
+  width: auto;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  opacity: 1;
+  outline: 0;
+  color: #b6baad;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+}
+.flagship .scene-controls button[aria-pressed="true"] {
+  outline: 0;
+  color: white;
+}
+.flagship .scene-controls i {
+  height: 2px;
+  width: 15px;
+  background: #74796d;
+  transition: width 0.25s;
+}
+.flagship .scene-controls [aria-pressed="true"] i {
+  background: var(--acid);
+  width: 30px;
+}
+.flagship .scene-controls button:focus-visible {
+  outline: 3px solid #76aefd;
+  outline-offset: 3px;
+}
+.flagship .skip-products {
+  background: #090b08be;
+  color: #efefe7;
+  top: 91px;
+  opacity: 0;
+  pointer-events: none;
+}
+.flagship .skip-products.show,
+.flagship .skip-products:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.entry-door {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+.entry-door img {
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+.flagship .inside-copy h2 {
+  font-family: var(--sans);
+  font-weight: 520;
+  letter-spacing: -0.09em;
+}
+.scroll-chapter {
+  position: relative;
+  background: var(--sheet);
+  --sheet: var(--paper);
+}
+.chapter-ink {
+  --sheet: #0d1516;
+}
+.chapter-mist {
+  --sheet: #e9eddf;
+}
+.chapter-sheet {
+  position: relative;
+  background: var(--sheet);
+  display: flow-root;
+}
+.scroll-chapter:has(.chapter-sheet:empty) {
+  display: none;
+}
+.flagship .section-space {
+  padding-block: clamp(64px, 7.6vw, 135px);
+}
+.flagship .counter,
+.flagship .catalogue,
+.flagship .story,
+.flagship .social {
+  background: var(--sheet);
+}
+.flagship .community,
+.flagship .location-grid {
+  background: #101817;
+}
+.flagship .compare-band {
+  background: var(--acid);
+}
+.flagship .counter-grid,
+.flagship .trade-banner,
+.flagship .location-grid,
+.flagship .inside-photo,
+.flagship .social-photo,
+.flagship .community-gallery figure {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.flagship .counter-grid {
+  background: #f9faf4;
+}
+.flagship .counter-info h3,
+.flagship .trade-grid h3,
+.flagship .location-data h3 {
+  font-family: var(--sans);
+  font-weight: 520;
+  letter-spacing: -0.07em;
+}
+.flagship .inside-heading em,
+.flagship .trust em,
+.flagship .story-grid em {
+  color: #506b31;
+}
+.flagship .community .display,
+.flagship .closing .display {
+  color: #f7f7ec;
+}
+.flagship .collection {
+  background: var(--paper);
+}
+.flagship .collection-tile {
+  border-radius: 8px;
+}
+.flagship .collection-tile h3 {
+  font-family: var(--sans);
+  font-weight: 510;
+  letter-spacing: -0.07em;
+}
+.flagship .closing .display em {
+  color: var(--acid);
+}
+.flagship .story-photo {
+  aspect-ratio: 1.08;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.flagship .product-art {
+  background: #e3e7da;
+}
+.flagship .product-card {
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.flagship .guide-art {
+  border-radius: 6px;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .scroll-chapter {
+    --dwell: clamp(54px, 15svh, 145px);
+    margin-bottom: calc(-1 * var(--dwell));
+  }
+  .scroll-chapter::after {
+    content: "";
+    display: block;
+    height: var(--dwell);
+  }
+  .chapter-sheet {
+    position: sticky;
+    top: min(76px, calc(100svh - var(--panel-height, 100svh)));
+    box-shadow: 0 -1px 0 #7078682e;
+  }
+  .flagship .collection.motion-rail {
+    padding: 0;
+    height: calc(100svh + 60vw);
+    overflow: visible;
+  }
+  .flagship .motion-rail .collection-sticky {
+    min-height: 100svh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 24px;
+  }
+  .flagship .motion-rail .rail {
+    scroll-snap-type: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chapter-sheet .inside-photo img,
+    .chapter-sheet .story-photo img,
+    .chapter-sheet .social-photo img,
+    .chapter-sheet .location-picture img {
+      animation: gallery-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes gallery-drift {
+      from {
+        transform: scale(1.085) translateY(-2%);
+      }
+      to {
+        transform: scale(1.085) translateY(2%);
+      }
+    }
+  }
+}
+
+.iphone-studio {
+  --turn: 0.2;
+  --studio-bg: #e8dada;
+  --studio-ink: #351721;
+  --hair: #71515d5e;
+  position: relative;
+  background: var(--studio-bg);
+  color: var(--studio-ink);
+  z-index: 1;
+}
+.iphone-studio.tone-ice {
+  --studio-bg: #dbe9e9;
+  --studio-ink: #132c34;
+  --hair: #365a6259;
+}
+.iphone-studio.tone-ink {
+  --studio-bg: #1a212b;
+  --studio-ink: #f1f3ec;
+  --hair: #c5ccd658;
+}
+.flagship .iphone-studio {
+  height: auto;
+  background: var(--studio-bg);
+  color: var(--studio-ink);
+}
+.studio-pin {
+  height: max(650px, 100svh);
+  position: relative;
+  overflow: clip;
+  background: var(--studio-bg);
+  transition: background-color 0.45s ease;
+}
+.studio-inner {
+  width: var(--wrap);
+  height: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(90px, 12vh, 146px) 0 30px;
+}
+.studio-heading,
+.studio-models {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--hair);
+  padding-bottom: 15px;
+}
+.studio-heading .micro:first-child:before {
+  content: "";
+  width: 19px;
+  height: 5px;
+  display: inline-block;
+  margin: 0 10px 2px 0;
+  background: currentColor;
+  transform: skewX(-35deg);
+}
+.studio-grid {
+  flex: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  min-height: 0;
+}
+.studio-lead {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.studio-lead a,
+.studio-lead button {
+  pointer-events: auto;
+}
+.studio-family {
+  color: inherit;
+  margin-bottom: 12px;
+}
+.studio-lead h2 {
+  font: 480 clamp(7rem, min(16vw, 22vh), 18rem)/0.8 var(--sans);
+  letter-spacing: -0.115em;
+  margin-left: -0.07em;
+}
+.studio-descriptor {
+  font-size: clamp(0.95rem, 1.3vw, 1.25rem);
+  margin-top: 24px;
+}
+.studio-buy {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.studio-cta {
+  background: var(--studio-ink);
+  color: var(--studio-bg);
+  transition: transform 0.2s;
+}
+.studio-cta:hover {
+  filter: brightness(1.14);
+}
+.studio-buy .compare-btn {
+  color: var(--studio-ink);
+}
+.studio-object {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  max-height: 68svh;
+  perspective: 1000px;
+}
+.studio-orbit {
+  position: absolute;
+  inset: 15% -2% 12%;
+  border: 1px solid var(--hair);
+  border-radius: 50%;
+  transform: rotate(-22deg) scaleY(0.7);
+}
+.studio-hardware {
+  position: absolute;
+  inset: 0 3%;
+  transform: translateY(calc((var(--turn) - 0.45) * -2.5%))
+    rotate(calc(-8deg + var(--turn) * 12deg));
+  transition: scale 0.45s;
+  animation: hardware-in 0.44s both;
+}
+.studio-render {
+  object-fit: contain;
+  filter: drop-shadow(0 18px 13px #13121030);
+}
+.studio-object.magnified {
+  overflow: clip;
+}
+.magnified .studio-hardware {
+  scale: 1.95;
+  transform-origin: 48% 23%;
+}
+@keyframes hardware-in {
+  from {
+    opacity: 0.3;
+    translate: 14px 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.studio-controls {
+  position: absolute;
+  right: 0;
+  bottom: 9%;
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+}
+.studio-controls button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--studio-bg);
+  border: 1px solid var(--hair);
+  border-radius: 50%;
+}
+.studio-controls [aria-pressed="true"] {
+  background: var(--studio-ink);
+  color: var(--studio-bg);
+}
+.studio-models {
+  border-top: 1px solid var(--hair);
+  border-bottom: 0;
+  padding: 14px 0 0;
+  justify-content: flex-start;
+  gap: clamp(12px, 3vw, 54px);
+}
+.studio-models .micro {
+  margin-right: auto;
+}
+.studio-models button {
+  font-weight: 550;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.studio-models i {
+  border: 1px solid currentColor;
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+}
+.studio-models [aria-pressed="true"] i {
+  background: currentColor;
+}
+@media (scripting: enabled) and (min-height: 581px) and (prefers-reduced-motion: no-preference) {
+  .flagship .iphone-studio {
+    height: 475svh;
+  }
+  .studio-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+  }
+}
+@media (max-width: 820px) {
+  .flagship .hero-image {
+    inset: 14% -7% 12% 28%;
+  }
+  .flagship .hero-copy h1 {
+    font-size: clamp(5.1rem, 12vw, 7rem);
+  }
+  .flagship .hero-locale {
+    font-size: 0.66rem;
+  }
+  .studio-models {
+    gap: 15px;
+  }
+}
+@media (max-width: 700px) {
+  body:has(.flagship) .mast .brand-logo {
+    width: 85px;
+  }
+  .flagship .hero-stage {
+    height: 100svh;
+    min-height: 620px;
+  }
+  .flagship .hero-image {
+    inset: 8% -4% 45% 7%;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 8%,
+      #000 85%,
+      transparent
+    );
+  }
+  .flagship .hero-image:not(.scene-0) {
+    inset: 0 0 28%;
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  }
+  .flagship .hero-image:not(.scene-0) img {
+    object-position: center 67%;
+  }
+  .flagship .hero-shade {
+    background: linear-gradient(0deg, #050604 5%, transparent 55%);
+  }
+  .flagship .hero-copy {
+    justify-content: flex-end;
+    padding: 0 0 82px;
+  }
+  .flagship .hero-copy h1 {
+    font-size: clamp(4.25rem, min(19vw, 10.7svh), 6.1rem);
+    line-height: 0.84;
+    margin: 11px 0 15px;
+  }
+  .flagship .hero-copy h2 {
+    font-size: 1rem;
+  }
+  .flagship .hero-locale {
+    display: flex;
+    margin: 0 0 9px;
+    gap: 7px;
+    letter-spacing: 0.055em;
+  }
+  .flagship .hero-welcome {
+    display: none;
+  }
+  .flagship .hero-copy .actions {
+    margin-top: 17px;
+    gap: 19px;
+  }
+  .flagship .scene-dock {
+    bottom: 10px;
+    padding-top: 7px;
+    align-items: center;
+  }
+  .flagship .scene-controls {
+    gap: 9px;
+  }
+  .flagship .scene-controls button {
+    font-size: 0.73rem;
+    gap: 4px;
+  }
+  .flagship .scene-controls i {
+    width: 6px;
+  }
+  .flagship .scene-controls [aria-pressed="true"] i {
+    width: 11px;
+  }
+  .flagship .scroll-cue {
+    font-size: 0.6rem;
+    letter-spacing: 0.03em;
+    gap: 6px;
+  }
+  .flagship .display {
+    font-size: clamp(2.65rem, 10.6vw, 4.1rem);
+  }
+  .flagship .section-space {
+    padding-block: 52px;
+  }
+  .flagship .motion-rail .collection-sticky {
+    padding: 76px 0 26px;
+  }
+  .studio-inner {
+    padding: 78px 0 18px;
+  }
+  .studio-heading {
+    padding-bottom: 9px;
+  }
+  .studio-sample {
+    font-size: 0.62rem !important;
+  }
+  .studio-grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+  }
+  .studio-lead {
+    padding-top: 12px;
+  }
+  .studio-family {
+    margin: 0 0 6px;
+  }
+  .studio-lead h2 {
+    font-size: clamp(4.4rem, 10svh, 6.1rem);
+  }
+  .studio-descriptor {
+    font-size: 0.88rem;
+    margin-top: 11px;
+  }
+  .studio-buy {
+    margin-top: 12px;
+    gap: 14px;
+  }
+  .studio-buy .btn {
+    padding: 10px 15px;
+    min-height: 42px;
+    font-size: 0.8rem;
+  }
+  .studio-object {
+    flex: 1;
+    min-height: 110px;
+    max-height: 43svh;
+    width: 90%;
+    align-self: center;
+  }
+  .studio-controls {
+    right: 0;
+    bottom: 9px;
+  }
+  .studio-models {
+    padding-top: 7px;
+    padding-right: 46px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .studio-models .micro {
+    display: none;
+  }
+  .studio-models button {
+    font-size: clamp(0.72rem, 2.7vw, 0.88rem);
+    gap: 5px;
+  }
+  .studio-models i {
+    width: 7px;
+    height: 7px;
+  }
+  .studio-object.magnified .studio-hardware {
+    transform-origin: 50% 24%;
+  }
+}
+@media (max-height: 580px) {
+  .flagship .hero-stage {
+    min-height: 500px;
+  }
+  .flagship .arrival {
+    height: auto;
+  }
+  .flagship .iphone-studio {
+    height: auto;
+  }
+  .studio-pin {
+    height: auto;
+    min-height: 510px;
+  }
+  .studio-inner {
+    min-height: 510px;
+  }
+  .studio-object {
+    min-height: 220px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-sheet,
+  .studio-pin {
+    position: relative;
+  }
+  .flagship .arrival,
+  .flagship .iphone-studio {
+    height: auto;
+  }
+  .studio-hardware {
+    transform: none;
+  }
+}
+.lens-toggle {
+  position: absolute;
+  z-index: 4;
+  right: 12px;
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #0e1513ed;
+  color: white;
+  padding: 10px 13px;
+  border: 1px solid #fff7;
+  border-radius: 24px;
+  font-size: 0.8rem;
+}
+.lens-toggle[aria-pressed="true"] {
+  background: var(--acid);
+  color: #131613;
+}
+.inspection-lens {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  border: 2px solid #eef5cd;
+  box-shadow: 0 4px 26px #0008;
+  left: var(--lens-x, 50%);
+  top: var(--lens-y, 68%);
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat;
+  background-size: calc(200cqw) auto;
+  background-position: var(--zoom-x, 50%) var(--zoom-y, 70%);
+}
+.counter-plane {
+  container-type: inline-size;
+}
+.lens-enabled .counter-plane {
+  cursor: crosshair;
+}
+.lens-enabled .hotspot {
+  z-index: 3;
+}
+@media (pointer: coarse) {
+  .lens-enabled .counter-plane {
+    touch-action: pan-y;
+  }
+}

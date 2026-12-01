@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+qa/.cache/
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
+# Supplied originals are archived under source-assets/.
+/2026_*_IMG_*
+/extreme-logo.PNG
+/handoff/
+/qa/screenshots/entrance-interior.png

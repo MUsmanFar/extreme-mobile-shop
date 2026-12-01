@@ -1,0 +1,33 @@
+name: Verify showroom
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  showroom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SITE_MODE: presentation
+      NEXT_PUBLIC_ALLOW_INDEXING: "false"
+      QA_BASE_URL: http://127.0.0.1:3000
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Verify the production showroom
+        shell: bash
+        run: |
+          npm start -- --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/showroom.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --fail --silent --retry 30 --retry-connrefused --retry-delay 1 "$QA_BASE_URL" --output /dev/null
+          npm test

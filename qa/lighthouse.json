@@ -1,0 +1,20 @@
+{
+  "version": "13.6.0",
+  "formFactor": "mobile",
+  "throttling": "simulate",
+  "scores": {
+    "performance": 61,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 69
+  },
+  "metrics": {
+    "largest-contentful-paint": "3.6 s",
+    "total-blocking-time": "2,170 ms",
+    "cumulative-layout-shift": "0",
+    "first-contentful-paint": "1.2 s"
+  },
+  "failedSeo": [
+    "is-crawlable"
+  ]
+}

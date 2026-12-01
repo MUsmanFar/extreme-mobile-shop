@@ -1,0 +1,110 @@
+{
+  "results": [
+    {
+      "name": "Responsive homepage 1440",
+      "pass": true
+    },
+    {
+      "name": "Responsive homepage 390",
+      "pass": true
+    },
+    {
+      "name": "Responsive homepage 1920",
+      "pass": true
+    },
+    {
+      "name": "Responsive homepage 1024",
+      "pass": true
+    },
+    {
+      "name": "Responsive homepage 768",
+      "pass": true
+    },
+    {
+      "name": "Responsive homepage 430",
+      "pass": true
+    },
+    {
+      "name": "Responsive homepage 375",
+      "pass": true
+    },
+    {
+      "name": "Small phone and landscape campaign controls",
+      "pass": true
+    },
+    {
+      "name": "Reduced motion, keyboard, header search",
+      "pass": true
+    },
+    {
+      "name": "Catalogue filters, empty state, sort and comparison limit",
+      "pass": true
+    },
+    {
+      "name": "Product options, encoded WhatsApp draft, call and zoom",
+      "pass": true
+    },
+    {
+      "name": "Wholesale draft validation, edit and exchange preview",
+      "pass": true
+    },
+    {
+      "name": "Compact page layouts and comparison overflow",
+      "pass": true
+    },
+    {
+      "name": "Routes, internal links, images, noindex, metadata and 404",
+      "pass": true
+    },
+    {
+      "name": "No runtime errors or external requests",
+      "pass": true
+    }
+  ],
+  "metrics": [
+    {
+      "width": 1440,
+      "cls": 0.0027681005239813747,
+      "lcp": 1680,
+      "inp": 0
+    },
+    {
+      "width": 390,
+      "cls": 0,
+      "lcp": 1132,
+      "inp": 216
+    },
+    {
+      "width": 1920,
+      "cls": 0.0022368169713903358,
+      "lcp": 1056,
+      "inp": 232
+    },
+    {
+      "width": 1024,
+      "cls": 0.0023744532372802496,
+      "lcp": 684,
+      "inp": 240
+    },
+    {
+      "width": 768,
+      "cls": 0.001910400518681854,
+      "lcp": 964,
+      "inp": 224
+    },
+    {
+      "width": 430,
+      "cls": 0,
+      "lcp": 1000,
+      "inp": 248
+    },
+    {
+      "width": 375,
+      "cls": 0,
+      "lcp": 1040,
+      "inp": 200
+    }
+  ],
+  "errors": [],
+  "externalRequests": []
+}
