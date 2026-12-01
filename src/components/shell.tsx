@@ -30,8 +30,9 @@ export function Shell() {
 }
 function Header({ home, pathname }: { home: boolean; pathname: string }) {
   const [stuck, setStuck] = useState(false),
-    [progress, setProgress] = useState(0),
     [onHero, setOnHero] = useState(true);
+  const [footerVisible, setFooterVisible] = useState(false);
+  const progress = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDialogElement>(null),
     search = useRef<HTMLDialogElement>(null);
   const [intro, setIntro] = useState(false);
@@ -51,6 +52,13 @@ function Header({ home, pathname }: { home: boolean; pathname: string }) {
     };
   }, [home]);
   useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -60,10 +68,10 @@ function Header({ home, pathname }: { home: boolean; pathname: string }) {
           (document.getElementById("arrival")?.getBoundingClientRect().bottom ??
             0) > 82,
       );
-      setProgress(
-        scrollY /
-          Math.max(1, document.documentElement.scrollHeight - innerHeight),
-      );
+      if (progress.current) {
+        const fraction = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        progress.current.style.transform = `scaleX(${Math.min(1, Math.max(0, fraction))})`;
+      }
     };
     const scroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -81,7 +89,9 @@ function Header({ home, pathname }: { home: boolean; pathname: string }) {
     <>
       <div
         className="read-progress"
-        style={{ transform: "scaleX(" + progress + ")" }}
+        ref={progress}
+        aria-hidden="true"
+        style={{ transform: "scaleX(0)" }}
       />
       <header
         className={"mast " + (onHero && home && !stuck ? "on-film" : "solid")}
@@ -199,7 +209,7 @@ function Header({ home, pathname }: { home: boolean; pathname: string }) {
           </div>
         </form>
       </dialog>
-      {stuck && (
+      {stuck && !footerVisible && (
         <aside className="float-actions" aria-label="Quick actions">
           <a href="#top" aria-label="Back to top">
             <ChevronUp size={18} />

@@ -31,13 +31,11 @@ Browser mein [local showroom](http://localhost:3000) kholen. Windows PowerShell 
 
 ## GitHub par share karna
 
-Agar source ZIP mila hai, pehle usay extract karein aur andar wala `extreme-mobiles` folder kholen. ZIP mein Git history shamil nahin hoti. Is copy ko GitHub par pehli dafa bhejne ke liye pehle `git init -b main`, `git add .` aur `git commit -m "Initial showroom"` chalayein. Original project folder mein yeh teen steps pehle se complete hain.
-
-Project ka local Git branch `main` hai. GitHub par apni organization ya account mein repository banayein. Local project ke terminal mein GitHub ki di hui repository URL laga kar:
+Project ki branch `main` hai. Doosre computer par Git history aur updates ke saath project kholne ke liye:
 
 ```bash
-git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
-git push -u origin main
+git clone https://github.com/MUsmanFar/extreme-mobile-shop.git
+cd extreme-mobile-shop
 ```
 
 Aage ki updates branch mein commit karke pull request kholen. `.github/workflows/verify.yml` linting, type checks, production build aur local browser tests chalata hai. `.env.local`, installed packages, Vercel account settings aur build cache Git se excluded hain.

@@ -29,6 +29,10 @@
       "pass": true
     },
     {
+      "name": "Footer boundary, touchscreen sections and themed controls",
+      "pass": true
+    },
+    {
       "name": "Small phone and landscape campaign controls",
       "pass": true
     },
@@ -65,44 +69,44 @@
     {
       "width": 1440,
       "cls": 0.0027681005239813747,
-      "lcp": 1680,
+      "lcp": 976,
       "inp": 0
     },
     {
       "width": 390,
       "cls": 0,
-      "lcp": 1132,
-      "inp": 216
+      "lcp": 832,
+      "inp": 168
     },
     {
       "width": 1920,
       "cls": 0.0022368169713903358,
-      "lcp": 1056,
-      "inp": 232
+      "lcp": 380,
+      "inp": 208
     },
     {
       "width": 1024,
       "cls": 0.0023744532372802496,
-      "lcp": 684,
-      "inp": 240
+      "lcp": 348,
+      "inp": 24
     },
     {
       "width": 768,
       "cls": 0.001910400518681854,
-      "lcp": 964,
-      "inp": 224
+      "lcp": 364,
+      "inp": 144
     },
     {
       "width": 430,
       "cls": 0,
-      "lcp": 1000,
-      "inp": 248
+      "lcp": 372,
+      "inp": 24
     },
     {
       "width": 375,
       "cls": 0,
-      "lcp": 1040,
-      "inp": 200
+      "lcp": 592,
+      "inp": 136
     }
   ],
   "errors": [],

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, MapPin, Camera, MessageSquare } from "lucide-react";
+import { ChevronRight, ChevronUp, MapPin } from "lucide-react";
 import { business } from "@/data/business";
 export { Photo } from "./photo";
 
@@ -68,51 +68,40 @@ export function PageIntro({
 }
 export function Footer() {
   return (
-    <footer className="footer">
-      <div className="wrap footer-top">
-        <div>
-          <Link href="/" aria-label="Extreme Mobiles home">
-            <Logo />
-          </Link>
-          <p>
-            Mobile retail &amp; wholesale trading
-            <br />
-            Lahore, Pakistan
-          </p>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-directory">
+          <div className="footer-showroom">
+            <Link className="footer-logo" href="/" aria-label="Extreme Mobiles home"><Logo /></Link>
+            <p>Township showroom</p>
+            <address>{business.address}</address>
+            <a className="footer-map" href={business.googleProfile} target="_blank" rel="noreferrer">
+              <MapPin size={16} aria-hidden="true" /> View on Google Maps
+            </a>
+          </div>
+          <nav aria-label="Shop and compare">
+            <h2>Shop</h2>
+            <Link href="/mobiles">Explore mobiles</Link>
+            <Link href="/compare">Compare devices</Link>
+            <Link href="/wholesale">Wholesale</Link>
+            <Link href="/blog">Buying guides</Link>
+          </nav>
+          <nav aria-label="About the showroom">
+            <h2>Showroom</h2>
+            <Link href="/#showroom">Inside the store</Link>
+            <Link href="/about">Our story</Link>
+            <Link href="/locations">Visit us</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
         </div>
-        <div>
-          <strong>Showroom</strong>
-          <Link href="/#showroom">Step inside</Link>
-          <Link href="/mobiles">Explore mobiles</Link>
-          <Link href="/compare">Compare devices</Link>
-          <Link href="/wholesale">Wholesale</Link>
+        <div className="footer-colophon">
+          <span>Extreme Mobiles</span>
+          <div className="footer-social">
+            <a href={business.instagram} target="_blank" rel="noreferrer">Instagram</a>
+            <a href={business.facebook} target="_blank" rel="noreferrer">Facebook</a>
+          </div>
+          <a className="footer-return" href="#top">Back to top <ChevronUp size={15} aria-hidden="true" /></a>
         </div>
-        <div>
-          <strong>Explore</strong>
-          <Link href="/about">Our story</Link>
-          <Link href="/blog">Buying guides</Link>
-          <Link href="/locations">Visit the showroom</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-        <div>
-          <strong>Find us</strong>
-          <a href={business.instagram} target="_blank" rel="noreferrer">
-            <Camera size={16} />
-            Instagram
-          </a>
-          <a href={business.facebook} target="_blank" rel="noreferrer">
-            <MessageSquare size={16} />
-            Facebook
-          </a>
-          <a href={business.googleProfile} target="_blank" rel="noreferrer">
-            <MapPin size={16} />
-            Google Business Profile
-          </a>
-        </div>
-      </div>
-      <div className="wrap footer-base">
-        <span>Extreme Mobiles</span>
-        <a href="#top">Back to top ↑</a>
       </div>
     </footer>
   );

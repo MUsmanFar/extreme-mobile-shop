@@ -10,7 +10,7 @@ Verified on 1 December 2026 on Windows with Node.js 24.19.0, Next.js 16.4.6, Chr
 | Strict TypeScript | Passed independently and in the final production build |
 | Production build | Passed. Next generated 50 static entries, including framework routes. Contact and the searchable catalogue render on demand. |
 | Content configuration | Passed sample exclusion, exchange-service gating, location visibility, missing-number fallback and WhatsApp encoding |
-| Browser suite | See the [machine-readable results](../qa/results.json) for each of the 15 groups. |
+| Browser suite | See the [machine-readable results](../qa/results.json) for each of the 16 groups. |
 | Responsive layout | Tested widths from 320 to 1920 pixels, including an 844 × 390 landscape viewport. Additional narrow checks covered comparison, wholesale, product, story, locations, blog and contact pages. |
 | Runtime and network | Zero page exceptions or unexpected console errors in the final suite. The presentation initiated no external browser requests during these flows. |
 | Links and discovery | Crawled sitemap pages and internal destinations, checked anchor targets, canonical links, noindex tags, robots configuration and the custom 404. External destinations were inspected as links. |
@@ -18,7 +18,8 @@ Verified on 1 December 2026 on Windows with Node.js 24.19.0, Next.js 16.4.6, Chr
 ## Interaction coverage
 
 - The opening switches between Optics, Finish and Display. Scrolling selects the next frame, reverse scrolling restores Optics, and Our showroom navigates to the trading floor.
-- Hotspots switch category panels. Collection tests check pinning while moving forwards and backwards, direct category navigation on desktop and mobile, and horizontal touchscreen swiping. The generation browser opens the matching model list. Product search, combined filters, reset, empty results and sorting change the catalogue.
+- Hotspots switch category panels. The desktop collection pins in both scroll directions. On phones, a horizontal swipe changes the visible collection while the page stays at the same vertical position. The generation browser opens the matching model list. Product search, combined filters, reset, empty results and sorting change the catalogue.
+- Footer checks cover its boundary with the closing photograph, link visibility, mobile section positioning and the themed comparison picker. See the [desktop footer](../qa/screenshots/footer-1440.png) and [mobile footer](../qa/screenshots/footer-390.png).
 - Product details support all four enquiry preferences, zoom and gallery navigation. Tests decoded the WhatsApp URL and checked each selected value. The call action uses the separate telephone destination.
 - Comparison enforces the three-device limit, supports removal and survives reloading. Its mobile table scrolls inside the page.
 - Wholesale form validation rejects missing required fields. Valid input creates a structured draft, and editing a field invalidates the old draft. The unconfirmed exchange demonstration has a copyable draft and no send action.

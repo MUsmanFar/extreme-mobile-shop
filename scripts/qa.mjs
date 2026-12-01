@@ -33,12 +33,13 @@ async function test(name, fn) {
   }
 }
 async function prepare(width, height, reduce = false) {
+  const touch = width < 700 || (width < 960 && width > height);
   const ctx = await browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: 1,
     reducedMotion: reduce ? "reduce" : "no-preference",
-    isMobile: width < 700,
-    hasTouch: width < 700,
+    isMobile: touch,
+    hasTouch: touch,
   });
   await ctx.route("**/*", (route) => {
     const url = new URL(route.request().url());
@@ -238,7 +239,7 @@ try {
         }
         if (w === 1440 || w === 390) {
           const gallery = page.locator("#collection");
-          for (const progress of [0.15, 0.8, 0.35]) {
+          for (const progress of w === 1440 ? [0.15, 0.8, 0.35] : []) {
             await gallery.evaluate((section, fraction) => {
               const strip = section.querySelector(".rail");
               scrollTo({ top: scrollY + section.getBoundingClientRect().top + fraction * (strip.scrollWidth-strip.clientWidth), behavior: "instant" });
@@ -251,6 +252,9 @@ try {
           }
           if (w === 390) {
             const strip = gallery.locator(".rail");
+            await strip.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"}));
+            assert.ok(!(await gallery.evaluate(el => el.classList.contains("is-pinned"))));
+            const pageTop = await page.evaluate(() => scrollY);
             const before = await strip.evaluate((el) => el.scrollLeft);
             const box = await strip.boundingBox();
             const client = await page.context().newCDPSession(page);
@@ -262,6 +266,7 @@ try {
             await client.send("Input.dispatchTouchEvent", {type:"touchEnd", touchPoints:[]});
             await client.detach();
             await page.waitForFunction((value) => document.querySelector("#collection .rail").scrollLeft > value + 75, before);
+            assert.ok(Math.abs(await page.evaluate(() => scrollY) - pageTop) < 3, "Horizontal swipe moved the page vertically");
           }
           await gallery.getByRole("button", {name:"Box-packed",exact:true}).click();
           await page.waitForFunction(() => document.querySelector("#collection .gallery-index button:last-child").getAttribute("aria-pressed") === "true");
@@ -347,6 +352,44 @@ try {
       }
     });
   }
+  await test("Footer boundary, touchscreen sections and themed controls", async () => {
+    for (const [width, height] of [[320,568],[390,844],[844,390],[1440,900]]) {
+      const {ctx,page} = await prepare(width,height);
+      try {
+        await visit(page,"/");
+        const footer = page.getByRole("contentinfo");
+        await footer.evaluate(el => window.scrollTo({top: scrollY + el.getBoundingClientRect().top - innerHeight / 3, behavior: "instant"}));
+        await page.waitForFunction(() => !document.querySelector(".float-actions"));
+        const bounds = await footer.evaluate(el => ({
+          top: el.getBoundingClientRect().top,
+          closingBottom: document.querySelector(".closing").getBoundingClientRect().bottom,
+          scrollbar: getComputedStyle(document.documentElement).scrollbarWidth,
+        }));
+        assert.ok(Math.abs(bounds.top - bounds.closingBottom) < 2, "Closing section covers the footer");
+        assert.equal(bounds.scrollbar,"none");
+        for (const target of [footer.locator(".footer-logo"), footer.getByRole("link",{name:"Back to top"})]) {
+          await target.evaluate(el => el.scrollIntoView({block:"center",behavior:"instant"}));
+          assert.ok(await target.evaluate(el => {
+            const r = el.getBoundingClientRect();
+            return el.contains(document.elementFromPoint(r.left + r.width/2,r.top + r.height/2));
+          }), "Footer link is obscured");
+        }
+        if (width === 390 || width === 1440) await screenshot(page,"footer-"+width);
+        if (width < 960) {
+          assert.ok(await page.locator(".chapter-sheet").evaluateAll(els => els.every(el => getComputedStyle(el).position !== "sticky")));
+          await noOverflow(page);
+        }
+        await visit(page,"/compare");
+        const select = page.getByLabel("Choose device to compare");
+        await select.focus();
+        await page.keyboard.press("Enter");
+        if (width === 390) await screenshot(page,"comparison-picker-mobile");
+        await page.getByRole("option",{name:"iPhone 12 mini",exact:true}).click();
+        assert.match(await page.locator(".compare-toolbar").innerText(),/1 of 3/);
+        await noOverflow(page);
+      } finally { await ctx.close(); }
+    }
+  });
   await test("Small phone and landscape campaign controls", async () => {
     for (const [width,height] of [[320,568],[844,390]]) {
       const {ctx,page} = await prepare(width,height);

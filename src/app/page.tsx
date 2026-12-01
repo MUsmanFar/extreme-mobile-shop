@@ -111,9 +111,7 @@ export default function Home() {
         <ScrollChapter>
           <FAQ />
         </ScrollChapter>
-        <ScrollChapter tone="ink">
-          <Closing />
-        </ScrollChapter>
+        <Closing />
         <Motion />
       </div>
     </>

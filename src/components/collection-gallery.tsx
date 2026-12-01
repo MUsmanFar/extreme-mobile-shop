@@ -49,7 +49,7 @@ export function CollectionGallery() {
     const stage = strip.parentElement!;
     const slides = Array.from(strip.children) as HTMLElement[];
     const media = matchMedia(
-      "(min-height: 620px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 960px) and (min-height: 620px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
     let stops: number[] = [],
       distance = 0,

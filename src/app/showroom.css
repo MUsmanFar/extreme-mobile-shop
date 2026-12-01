@@ -1,6 +1,140 @@
 /* The three camera studies share an optical axis, so their crossfades keep the
    product on the same side of the text on desktop and in the upper mobile crop. */
 .owner-story { position:relative; }
+
+.site-footer {
+  background: #101918;
+  color: #edf1e9;
+  border-top: 1px solid #435044;
+}
+.footer-directory {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, .7fr));
+  gap: clamp(24px, 6vw, 100px);
+  padding-block: clamp(38px, 6vw, 88px);
+}
+.footer-logo {
+  display: inline-flex;
+  background: #f3f6ec;
+  border-radius: 5px;
+  padding: 7px 12px;
+}
+.footer-logo img { width: 115px; height: auto; }
+.footer-showroom p { margin: 20px 0 4px; font-size: 1.15rem; font-weight: 600; }
+.footer-showroom address {
+  max-width: 32ch;
+  font-style: normal;
+  font-size: .94rem;
+  color: #b9c5be;
+}
+.footer-map, .footer-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.footer-map { color: #d7f5a3; margin-top: 4px; }
+.footer-directory nav { display: grid; align-content: start; justify-items: start; }
+.footer-directory h2 {
+  color: #a1afa5;
+  font: 600 .8rem/1.4 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.footer-directory nav a, .footer-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: .94rem;
+}
+.site-footer a:hover { color: #cbfb52; text-decoration: underline; text-underline-offset: 4px; }
+.footer-colophon {
+  border-top: 1px solid #37443c;
+  padding: 14px 0 max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 30px;
+  color: #c1cdc4;
+  font-size: .875rem;
+}
+.footer-social { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-return { margin-left: auto; }
+@media (max-width: 650px) {
+  .footer-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .footer-showroom { grid-column: 1 / -1; }
+  .footer-directory nav a { min-height: 44px; }
+  .footer-colophon { justify-content: space-between; gap: 0 8px; }
+  .footer-colophon > span { flex-basis: 100%; }
+  .footer-social { gap: 12px; }
+}
+
+/* Keep the native form control and keyboard model for every picker. */
+body select:not([multiple]) {
+  background-color: #f9fbf6;
+  color: #18251e;
+  border: 1px solid #acb9ad;
+  border-radius: 10px;
+  padding: 9px 34px 9px 12px;
+  background-position: right 11px center;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 1rem;
+}
+body select:focus-visible { outline: 2px solid #467047; outline-offset: 2px; }
+body select:disabled { opacity: .58; cursor: default; }
+@supports (appearance: base-select) and selector(::picker(select)) {
+  body select:not([multiple]), select::picker(select) { appearance: base-select; }
+  body select:not([multiple]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-image: none;
+    padding-right: 12px;
+  }
+  select::picker-icon { margin-inline-start: auto; color: #415e45; font-size: .85em; }
+  select::picker(select) {
+    margin-block: 4px;
+    max-height: min(45svh, 320px);
+    overscroll-behavior: contain;
+    padding: 5px;
+    border: 1px solid #a7b4a8;
+    border-radius: 12px;
+    background: #f9fbf6;
+    color: #18251e;
+    box-shadow: 0 12px 32px #0c1a1629;
+    scrollbar-color: #71866d transparent;
+    scrollbar-width: thin;
+  }
+  select option { min-height: 38px; padding: 8px 10px; border-radius: 7px; }
+  select option:checked { background: #deefa9; color: #182519; font-weight: 600; }
+  select option:is(:hover, :focus-visible) { background: #e5ecdf; outline: 1px solid #72866c; outline-offset: -1px; }
+}
+:is(.accordion, .edition-faq details) > summary {
+  position: relative;
+  list-style: none;
+  padding-right: 42px;
+}
+:is(.accordion, .edition-faq details) > summary::-webkit-details-marker { display: none; }
+:is(.accordion, .edition-faq details) > summary::after {
+  content: "";
+  display: block;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+}
+:is(.accordion, .edition-faq details)[open] > summary::after {
+  content: "";
+  transform: translateY(-25%) rotate(225deg);
+}
 @media (max-width:360px) {
   body:has(.flagship) .mast .brand > a { padding:4px; }
   body:has(.flagship) .mast .brand-logo { width:73px; }

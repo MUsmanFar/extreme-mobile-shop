@@ -1665,53 +1665,6 @@ select {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.footer {
-  background: #07131d;
-  color: white;
-}
-.footer-top {
-  padding-block: 55px;
-  display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr);
-  gap: 22px;
-}
-.footer-top > div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-.footer a,
-.footer p {
-  font-size: 0.87rem;
-  color: #c6d1d4;
-}
-.footer-top > div:first-child p {
-  margin-top: 8px;
-}
-.footer a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 32px;
-}
-.footer a:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-.footer strong {
-  font-size: 0.91rem;
-  margin-bottom: 5px;
-}
-.footer-base {
-  border-top: 1px solid #33434d;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-block: 20px;
-  color: #aebbc2;
-  font-size: 0.8rem;
-}
 .crumbs,
 .crumbs > span {
   display: flex;
@@ -2020,9 +1973,6 @@ th {
   }
   .float-actions {
     right: 6px;
-  }
-  .footer-top {
-    grid-template-columns: 1.2fr repeat(3, 1fr);
   }
 }
 @media (max-width: 850px) {
@@ -2437,14 +2387,6 @@ th {
   }
   .closing .actions {
     align-items: flex-start;
-  }
-  .footer-top {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 27px 20px;
-    padding-block: 35px;
-  }
-  .footer-top .brand-logo {
-    width: 100px;
   }
   .float-actions {
     right: 8px;

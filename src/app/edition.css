@@ -1,6 +1,8 @@
 html {
-  scrollbar-color: #718077 #f2f3ef;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
 }
 .edition {
   background: #fff;
