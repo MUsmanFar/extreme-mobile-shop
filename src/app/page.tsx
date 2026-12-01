@@ -23,11 +23,24 @@ import {
   Closing,
 } from "@/components/stories";
 import { business, founder, team } from "@/data/business";
-import { pageMeta, jsonLd, origin } from "@/lib/site";
+import { pageMeta, jsonLd, origin, siteUrl } from "@/lib/site";
 export const metadata = pageMeta("Extreme Mobiles — The Lahore showroom", "/");
 export default function Home() {
   return (
     <>
+      {origin && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": siteUrl("/#website"),
+            name: business.name,
+            url: siteUrl("/"),
+            publisher: { "@id": siteUrl("/#showroom-business") },
+          }) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -36,7 +49,8 @@ export default function Home() {
             "@type": "MobilePhoneStore",
             name: business.name,
             url: origin,
-            image: origin + "/images/storefront.webp",
+            "@id": siteUrl("/#showroom-business"),
+            image: siteUrl("/images/storefront.webp"),
             telephone: business.phone ?? undefined,
             address: {
               "@type": "PostalAddress",

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { business, presentationMode } from "@/data/business";
 
-const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL;
-const deploymentOrigin =
-  process.env.VERCEL_URL && "https://" + process.env.VERCEL_URL;
-export const origin = new URL(
-  configuredOrigin || deploymentOrigin || "http://localhost:3000",
-).origin;
+const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const url = configured ? new URL(configured) : undefined;
+export const origin = url?.protocol === "https:" && !url.username && !url.password
+  && !/^(localhost|127\.|\[::1\])/.test(url.hostname)
+  ? url.origin : undefined;
+
+export function siteUrl(path: string) {
+  return origin ? origin + path : undefined;
+}
 export const indexable =
   !presentationMode &&
-  Boolean(configuredOrigin) &&
+  Boolean(origin) &&
   process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 export const siteDescription =
   "Step inside the Extreme Mobiles showroom in Lahore. Explore devices, compare options and prepare a retail or wholesale enquiry.";
@@ -18,22 +21,23 @@ export function pageMeta(
   path: string,
   description = siteDescription,
 ): Metadata {
+  const brandedTitle = title.includes(business.name) ? title : title + " | " + business.name;
   return {
-    title,
+    title: { absolute: brandedTitle },
     description,
-    alternates: { canonical: path },
+    alternates: origin ? { canonical: siteUrl(path) } : undefined,
     openGraph: {
       type: "website",
       siteName: business.name,
-      title,
+      title: brandedTitle,
       description,
-      url: path,
-      images: [
+      url: siteUrl(path),
+      images: origin ? [
         {
-          url: "/images/showroom.webp",
+          url: siteUrl("/images/showroom.webp")!,
           alt: "Inside Extreme Mobiles in Lahore",
         },
-      ],
+      ] : undefined,
     },
   };
 }

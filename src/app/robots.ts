@@ -5,6 +5,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: indexable
       ? { userAgent: "*", allow: "/" }
       : { userAgent: "*", disallow: "/" },
-    sitemap: origin + "/sitemap.xml",
+    sitemap: origin ? origin + "/sitemap.xml" : undefined,
   };
 }

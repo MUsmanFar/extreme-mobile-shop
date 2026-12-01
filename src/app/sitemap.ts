@@ -4,6 +4,7 @@ import { articles } from "@/data/editorial";
 import { catalogueForMode } from "@/data/devices";
 import { presentationMode } from "@/data/business";
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!origin) return [];
   return [
     "/",
     "/mobiles",

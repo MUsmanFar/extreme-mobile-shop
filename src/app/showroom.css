@@ -2,6 +2,34 @@
    product on the same side of the text on desktop and in the upper mobile crop. */
 .owner-story { position:relative; }
 
+.showroom-loader { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .show-brand-intro .showroom-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 26px;
+    background: radial-gradient(ellipse at 50% 52%, #f0f5e6, #fcfcf9 65%);
+    pointer-events: none;
+    animation: showroom-open 1.15s ease-in-out both;
+  }
+  .showroom-loader img { width: clamp(165px, 26vw, 280px); height: auto; }
+  .showroom-loader span { width: 68px; height: 2px; background: #cbd3be; overflow: hidden; }
+  .showroom-loader span::after {
+    content: ""; display: block; height: 100%; background: #49652c;
+    transform-origin: left; animation: showroom-line .8s ease-out both;
+  }
+  .show-brand-intro body:focus-within .showroom-loader { display: none; }
+}
+@keyframes showroom-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes showroom-open {
+  0%, 65% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
 .site-footer {
   background: #101918;
   color: #edf1e9;

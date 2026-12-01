@@ -587,6 +587,15 @@ try {
       xml.matchAll(/<loc>(.*?)<\/loc>/g),
       (m) => new URL(m[1]).pathname,
     );
+    const hasCanonical = urls.length > 0;
+    const guide = await page.request.get(base + "/llms.txt");
+    assert.equal(guide.status(), 200);
+    assert.match(guide.headers()["content-type"], /text\/plain/);
+    const guideText = await guide.text();
+    assert.match(guideText, /^# Extreme Mobiles/);
+    if (!hasCanonical) {
+      for (const match of guideText.matchAll(/^-[^\n]+\]\((\/[^)]*)\)$/gm)) urls.push(match[1]);
+    }
     assert.ok(urls.length >= 18);
     const internal = new Set(),
       anchors = new Map();
@@ -597,7 +606,7 @@ try {
         await page.locator('meta[name="robots"]').getAttribute("content"),
         /noindex/,
       );
-      assert.ok(await page.locator('link[rel="canonical"]').count());
+      assert.equal(await page.locator('link[rel="canonical"]').count(), hasCanonical ? 1 : 0);
       await noOverflow(page);
       for (const href of await page
         .locator("a[href]")

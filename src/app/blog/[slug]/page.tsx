@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { articles } from "@/data/editorial";
 import { Crumbs, Kicker, Photo } from "@/components/ui";
-import { pageMeta, origin, jsonLd } from "@/lib/site";
+import { pageMeta, origin, siteUrl, jsonLd } from "@/lib/site";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return articles.map(({ slug }) => ({ slug }));
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   const m = pageMeta(a.title, "/blog/" + slug, a.excerpt);
   return {
     ...m,
-    openGraph: { ...m.openGraph, type: "article", images: [a.image] },
+    openGraph: { ...m.openGraph, type: "article", images: origin ? [origin + a.image] : undefined },
   };
 }
 export default async function Page({ params }: Props) {
@@ -32,8 +32,8 @@ export default async function Page({ params }: Props) {
             "@type": "Article",
             headline: a.title,
             description: a.excerpt,
-            image: origin + a.image,
-            mainEntityOfPage: origin + "/blog/" + slug,
+            image: siteUrl(a.image),
+            mainEntityOfPage: siteUrl("/blog/" + slug),
             inLanguage: "en-PK",
             publisher: { "@type": "Organization", name: "Extreme Mobiles" },
           }),

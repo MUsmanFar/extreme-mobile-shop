@@ -40,7 +40,7 @@ Copy `.env.example` to `.env.local` when changing defaults. Rebuild after changi
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_MODE` | Defaults to `presentation`. Set to `production` to exclude sample products, draft timeline entries and unapproved profile/story placeholders. |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, structured data and the sitemap. Falls back to the Vercel deployment URL on Vercel, then localhost. Set the final HTTPS domain for publication. |
+| `NEXT_PUBLIC_SITE_URL` | Official HTTPS origin for canonical metadata, structured data, sitemap and crawler links. Set it before the production build. Without it the preview stays unindexed and `/llms.txt` uses relative links. |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Defaults to false. Public indexing requires production content mode, a configured origin and this flag set to true. |
 | `NEXT_PUBLIC_BUSINESS_PHONE` | Optional E.164 replacement for the verified call number. An explicitly empty value hides call actions. |
 | `NEXT_PUBLIC_BUSINESS_WHATSAPP` | Optional E.164 replacement for the separate verified WhatsApp recipient. An explicitly empty value switches the interface to local drafts. |

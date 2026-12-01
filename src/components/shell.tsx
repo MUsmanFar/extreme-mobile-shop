@@ -35,22 +35,6 @@ function Header({ home, pathname }: { home: boolean; pathname: string }) {
   const progress = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDialogElement>(null),
     search = useRef<HTMLDialogElement>(null);
-  const [intro, setIntro] = useState(false);
-  useEffect(() => {
-    if (!home || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    try {
-      if (sessionStorage.getItem("extreme:intro")) return;
-      sessionStorage.setItem("extreme:intro", "1");
-    } catch {
-      return;
-    }
-    const start = requestAnimationFrame(() => setIntro(true));
-    const end = setTimeout(() => setIntro(false), 850);
-    return () => {
-      cancelAnimationFrame(start);
-      clearTimeout(end);
-    };
-  }, [home]);
   useEffect(() => {
     const footer = document.querySelector("footer");
     if (!footer) return;
@@ -97,19 +81,10 @@ function Header({ home, pathname }: { home: boolean; pathname: string }) {
         className={"mast " + (onHero && home && !stuck ? "on-film" : "solid")}
       >
         <div className="mast-inner">
-          <div className={"brand " + (intro ? "brand-intro" : "")}>
+          <div className="brand">
             <Link href="/" aria-label="Extreme Mobiles home">
               <Logo />
             </Link>
-            {intro && (
-              <button
-                type="button"
-                onClick={() => setIntro(false)}
-                className="skip-intro"
-              >
-                Skip intro
-              </button>
-            )}
           </div>
           <nav className="wide-nav" aria-label="Main navigation">
             {nav.map(([label, url]) => (
