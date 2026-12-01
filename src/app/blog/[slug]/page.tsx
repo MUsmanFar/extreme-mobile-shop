@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   const m = pageMeta(a.title, "/blog/" + slug, a.excerpt);
   return {
     ...m,
-    openGraph: { ...m.openGraph, type: "article", images: origin ? [origin + a.image] : undefined },
+    openGraph: { ...m.openGraph, type: "article" },
   };
 }
 export default async function Page({ params }: Props) {

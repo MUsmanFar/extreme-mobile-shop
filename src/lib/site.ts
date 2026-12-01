@@ -16,6 +16,20 @@ export const indexable =
   process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 export const siteDescription =
   "Step inside the Extreme Mobiles showroom in Lahore. Explore devices, compare options and prepare a retail or wholesale enquiry.";
+
+// The deployment host is safe for fetching media. Canonicals and indexing
+// still depend on the explicitly configured official origin above.
+const vercelMediaHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const shareOrigin = origin || (vercelMediaHost ? `https://${vercelMediaHost}` : undefined);
+const shareImagePath = "/images/extreme-mobiles-share.jpg";
+const shareImage = shareOrigin ? {
+  url: new URL(shareImagePath, shareOrigin),
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Extreme Mobiles logo beside a close-up of smartphone cameras",
+} : undefined;
+
 export function pageMeta(
   title: string,
   path: string,
@@ -32,13 +46,14 @@ export function pageMeta(
       title: brandedTitle,
       description,
       url: siteUrl(path),
-      images: origin ? [
-        {
-          url: siteUrl("/images/showroom.webp")!,
-          alt: "Inside Extreme Mobiles in Lahore",
-        },
-      ] : undefined,
+      images: shareImage ? [shareImage] : undefined,
     },
+    twitter: shareImage ? {
+      card: "summary_large_image",
+      title: brandedTitle,
+      description,
+      images: [{ url: shareImage.url, alt: shareImage.alt }],
+    } : undefined,
   };
 }
 export function jsonLd(value: object) {
