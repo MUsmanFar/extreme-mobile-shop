@@ -6,7 +6,7 @@ A Next.js mobile retail and wholesale showroom for Township, Lahore. The opening
 
 ## Run locally
 
-Use Node.js 24.x and npm. The locked dependency set was installed using Node.js 24 and npm 11 on Windows.
+Use Node.js 26.x and npm. The locked dependency set was installed using Node.js 24 and npm 11 on Windows.
 
 ```powershell
 npm ci

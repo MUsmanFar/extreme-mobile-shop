@@ -2,7 +2,7 @@
 
 ## Pehli dafa apne computer par chalayein
 
-Node.js 24 aur Git install karein. GitHub se project clone karein aur woh folder kholen jahan `package.json` hai. Terminal mein:
+Node.js 26 aur Git install karein. GitHub se project clone karein aur woh folder kholen jahan `package.json` hai. Terminal mein:
 
 ```bash
 npm ci
@@ -42,7 +42,7 @@ Aage ki updates branch mein commit karke pull request kholen. `.github/workflows
 
 ## Vercel preview aur live domain
 
-1. Vercel mein **Add New → Project** se GitHub repository import karein. Framework **Next.js**, root **repository root**, Node **24.x**, install **npm ci**, build **npm run build**. Output directory ka default rakhein.
+1. Vercel mein **Add New → Project** se GitHub repository import karein. Framework **Next.js**, root **repository root**, Node **26.x**, install **npm ci**, build **npm run build**. Output directory ka default rakhein.
 2. Client preview ke liye `NEXT_PUBLIC_SITE_MODE=presentation` aur `NEXT_PUBLIC_ALLOW_INDEXING=false` rakhein. Is mode mein sample catalogue dikhta hai. `NEXT_PUBLIC_SITE_URL` empty rakhein to preview par canonical aur sitemap URLs omit hote hain. Official HTTPS domain set karke redeploy karein.
 3. Preview link par mobile menu, owner portrait, finder, comparison aur ek WhatsApp draft check karein. Draft ko bhejna visitor ke control mein hai.
 4. Live domain ke liye Vercel **Settings → Domains** mein domain connect karein. Production environment mein `NEXT_PUBLIC_SITE_URL` ko poora HTTPS domain dein aur redeploy karein. Verified stock tayyar hone par `NEXT_PUBLIC_SITE_MODE=production` choose karein. Ye mode sample devices hata deta hai. Search indexing ke liye `NEXT_PUBLIC_ALLOW_INDEXING=true` set karein.
