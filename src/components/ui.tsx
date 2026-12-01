@@ -68,11 +68,16 @@ export function PageIntro({
 }
 export function Footer() {
   return (
-    <footer className="site-footer">
+    <footer id="footer" className="site-footer">
+      <div className="footer-horizon">
+        <Image src="/images/footer-sunrise.webp" alt="" fill sizes="100vw" />
+        <Link className="footer-wordmark" href="/" aria-label="Extreme Mobiles home">
+          Extreme Mobiles
+        </Link>
+      </div>
       <div className="wrap">
         <div className="footer-directory">
           <div className="footer-showroom">
-            <Link className="footer-logo" href="/" aria-label="Extreme Mobiles home"><Logo /></Link>
             <p>Township showroom</p>
             <address>{business.address}</address>
             <a className="footer-map" href={business.googleProfile} target="_blank" rel="noreferrer">
@@ -95,7 +100,6 @@ export function Footer() {
           </nav>
         </div>
         <div className="footer-colophon">
-          <span>Extreme Mobiles</span>
           <div className="footer-social">
             <a href={business.instagram} target="_blank" rel="noreferrer">Instagram</a>
             <a href={business.facebook} target="_blank" rel="noreferrer">Facebook</a>

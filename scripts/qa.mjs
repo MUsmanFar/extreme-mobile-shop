@@ -367,14 +367,20 @@ try {
         }));
         assert.ok(Math.abs(bounds.top - bounds.closingBottom) < 2, "Closing section covers the footer");
         assert.equal(bounds.scrollbar,"none");
-        for (const target of [footer.locator(".footer-logo"), footer.getByRole("link",{name:"Back to top"})]) {
+        await footer.locator(".footer-horizon img").evaluate(image => image.decode());
+        const wordmark = footer.getByRole("link",{name:"Extreme Mobiles home"});
+        assert.equal(await wordmark.innerText(), "Extreme Mobiles");
+        for (const target of [wordmark, footer.getByRole("link",{name:"Back to top"})]) {
           await target.evaluate(el => el.scrollIntoView({block:"center",behavior:"instant"}));
           assert.ok(await target.evaluate(el => {
             const r = el.getBoundingClientRect();
             return el.contains(document.elementFromPoint(r.left + r.width/2,r.top + r.height/2));
           }), "Footer link is obscured");
         }
-        if (width === 390 || width === 1440) await screenshot(page,"footer-"+width);
+        if (width === 390 || width === 1440) {
+          await footer.evaluate(el => el.scrollIntoView({block:"start",behavior:"instant"}));
+          await screenshot(page,"footer-"+width);
+        }
         if (width < 960) {
           assert.ok(await page.locator(".chapter-sheet").evaluateAll(els => els.every(el => getComputedStyle(el).position !== "sticky")));
           await noOverflow(page);

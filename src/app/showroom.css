@@ -13,14 +13,34 @@
   gap: clamp(24px, 6vw, 100px);
   padding-block: clamp(38px, 6vw, 88px);
 }
-.footer-logo {
-  display: inline-flex;
-  background: #f3f6ec;
-  border-radius: 5px;
-  padding: 7px 12px;
+.footer-horizon {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(195px, 34vw, 650px);
+  background: #02050c;
+  text-align: center;
 }
-.footer-logo img { width: 115px; height: auto; }
-.footer-showroom p { margin: 20px 0 4px; font-size: 1.15rem; font-weight: 600; }
+.footer-horizon img { object-fit: cover; object-position: 50% 55%; z-index: -2; }
+.footer-horizon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent 70%, #101918);
+}
+.site-footer .footer-wordmark {
+  position: relative;
+  top: 31%;
+  transform: translateY(-50%);
+  display: inline-block;
+  color: #fffaf0;
+  font: 640 clamp(2.45rem, 12.3vw, 14.3rem)/1 var(--sans);
+  letter-spacing: -.075em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.footer-showroom p { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; }
 .footer-showroom address {
   max-width: 32ch;
   font-style: normal;
@@ -66,7 +86,6 @@
   .footer-showroom { grid-column: 1 / -1; }
   .footer-directory nav a { min-height: 44px; }
   .footer-colophon { justify-content: space-between; gap: 0 8px; }
-  .footer-colophon > span { flex-basis: 100%; }
   .footer-social { gap: 12px; }
 }
 
